@@ -17,11 +17,22 @@ export type FeatureProject = {
   tone: "light" | "dark";
 };
 
+export type ExperienceItem = {
+  year: string;
+  role: string;
+  title: string | null;
+  dates: string | null;
+  line: string;
+};
+
 export type CompactProject = {
   num: string;
   title: readonly string[];
   highlight: string | null;
+  tag: string;
+  image: string;
   summary: string;
+  stack: readonly string[];
   link: string;
   variant: "light" | "dark" | "accent";
   deco: "x" | "lines" | "grid";
@@ -31,9 +42,9 @@ export type CompactProject = {
 export const profile = {
   name: { first: "ARADHYA", last: "KHANDELWAL" },
   tagline: {
-    line1: "Teaching",
-    accent: "silicon",
-    line2: "to think.",
+    line1: "Aradhya",
+    accent: "Khandelwal.",
+    line2: "",
   },
   location: "Bangalore",
   locationSub: "Open to anywhere",
@@ -43,7 +54,7 @@ export const profile = {
     phoneTel: "tel:+917017341223",
     github: "https://github.com/arukh281",
     linkedin: "https://www.linkedin.com/in/aradhya-khandelwal281/",
-    website: "https://aradhya-khandelwal.vercel.app",
+    website: "https://aradhyakhandelwal.in",
   },
   cvs: [
     {
@@ -56,47 +67,67 @@ export const profile = {
     },
   ],
   about: {
-    headline:
-      "I explore the intersection of human intuition and algorithmic logic.",
-    body: "My work revolves around creating systems that don't just process data, but understand intent. It's about stripping away complexity to reveal underlying patterns, translating abstract concepts into tangible experiences. I believe technology should feel less like a tool and more like an extension of thought.",
-    also: "Also: drummer · photographer · traveller · home chef",
+    headline: "Intuition meets silicon.",
+    body: "ML, hardware deployment & live web systems.",
+    also: "Drummer · Photographer · Traveller · Home chef",
   },
   pillars: ["BUILD", "RESEARCH", "CREATE"] as const,
   featured: [
     {
       num: "01",
+      title: ["Katidhan", "EWS"],
+      highlight: "EWS",
+      tag: "Wildlife EWS",
+      summary:
+        "Wildlife early warning dashboard for live field camera detections, offline maps, and escalated alerts.",
+      detail:
+        "Field devices stream detections, device health, and deterrent outcomes into an offline-capable map and alert escalation console.",
+      stack: ["React", "TypeScript", "Leaflet", "Protomaps", "PostGIS"],
+      link: { href: "https://katidhan.com", label: "Katidhan" },
+      tone: "light",
+    },
+    {
+      num: "02",
+      title: ["TWM", "CRM"],
+      highlight: "CRM",
+      tag: "Expedition CRM",
+      summary:
+        "Self-hosted expedition lead CRM with Meta ad attribution, form builder, and automated WhatsApp follow-ups.",
+      detail:
+        "Replaces third-party marketing tools with an owned lead pipeline, campaign link builder, and bulk triage.",
+      stack: ["Next.js", "FastAPI", "SQLAlchemy", "Celery", "PostgreSQL"],
+      link: null,
+      tone: "light",
+    },
+    {
+      num: "03",
+      title: ["Moradabad", "Internal Tool"],
+      highlight: "Internal",
+      tag: "Operations & Ledger",
+      summary:
+        "Internal vendor ledger, GSTIN/HSN directory, tax invoice PDF generator, Paytm statement parser, and WhatsApp alerts.",
+      detail:
+        "Dual-backed Next.js ledger app paired with Python invoice, statement, and Twilio WhatsApp automation.",
+      stack: ["Next.js", "Supabase", "Firebase", "Python", "Twilio"],
+      link: null,
+      tone: "light",
+    },
+    {
+      num: "04",
       title: ["Ear", "mark"],
       highlight: "mark",
-      tag: "In progress",
+      tag: "Voice Isolation",
       summary:
         "In-browser personal voice isolation that lets a voice agent hear, and be interrupted by, only its enrolled speaker.",
       detail:
         "After a five-second enrolment, a small causal model keeps only the enrolled speaker's voice and outputs a personal voice-activity signal that gates barge-in. It runs in 10 ms hops with no lookahead, on a dependency-free C++17 engine compiled to WebAssembly and running in an AudioWorklet, so audio never leaves the machine.",
       note: "Planned evaluation: real room recordings, against DeepFilterNet3 and Silero VAD with speaker-verification gates.",
       stack: ["C++17", "WebAssembly", "AudioWorklet"],
-      status: "Work in progress",
       link: { href: "https://github.com/arukh281/EarMark", label: "GitHub" },
       tone: "light",
     },
     {
-      num: "02",
-      title: ["Hyper", "charge"],
-      highlight: "charge",
-      tag: "Open source · MIT",
-      summary:
-        "A Python CLI that wires a git repo for Cursor and Claude Code agents: a code graph to query before editing, searchable session memory and safety hooks.",
-      detail:
-        "It builds a tree-sitter code graph the agent queries before editing, keeps session memory with SQLite full-text search, puts advisory safety hooks on shell and file access, and adds a daily briefing and wrap-up. No separate LLM API key needed.",
-      stats: [{ value: "260", label: "automated tests" }],
-      stack: ["Python", "tree-sitter", "SQLite FTS"],
-      link: {
-        href: "https://github.com/arukh281/Hypercharge-",
-        label: "GitHub",
-      },
-      tone: "dark",
-    },
-    {
-      num: "03",
+      num: "05",
       title: ["Acoustic", "drone", "detection"],
       highlight: "drone",
       tag: "SSS Defence",
@@ -122,15 +153,14 @@ export const profile = {
       tone: "light",
     },
     {
-      num: "04",
-      title: ["The", "Algorithm", "Lab"],
-      highlight: "Algorithm",
+      num: "06",
+      title: ["Ortrovert"],
+      highlight: "Ortrovert",
       tag: "Co-founder & CTO",
       summary:
-        "An early-stage AI marketing startup I co-founded; as its only engineer I built a multi-agent platform that plans, writes and critiques content from one company audit.",
+        "Multi-agent marketing platform that audits websites, plans campaigns and critiques content.",
       detail:
-        "Seven platform writers, a topic planner, an adversarial critic and a four-stage campaign planner all share that audit. A website-audit pipeline runs HTML extraction, headless Playwright screenshots and a vision pass that grades sites into PDF reports. The provider layer runs on OpenRouter with a per-workload fallback and per-call token and cost tracking.",
-      status: "Early stage · not yet incorporated",
+        "Seven platform writers, a topic planner, an adversarial critic and a four-stage campaign planner all share that audit.",
       stats: [
         { value: "48", label: "API routes" },
         { value: "594", label: "automated tests" },
@@ -142,50 +172,62 @@ export const profile = {
         "React 19",
         "Render",
       ],
-      link: { href: "https://thealgorithmlab.co.in", label: "Website" },
+      link: { href: "https://ortrovert.com", label: "Website" },
       tone: "dark",
     },
   ] satisfies readonly FeatureProject[],
   work: [
     {
-      num: "05",
+      num: "07",
       title: ["Review", "Insights"],
       highlight: "Insights",
+      tag: "Review Analytics",
+      image: "/art/review-insights.jpg",
       summary:
-        "Review analytics for business owners: syncs Google Business Profile reviews and uses an LLM to sort them into buckets with health scores.",
+        "Syncs Google Business Profile reviews and uses an LLM to sort them into buckets with health scores.",
+      stack: ["LLM", "Google Business API", "Python"],
       link: "https://github.com/arukh281/review-insights",
       variant: "light",
       deco: "x",
       offset: false,
     },
     {
-      num: "06",
+      num: "08",
       title: ["KALI"],
       highlight: "KALI",
+      tag: "Quant Sandbox",
+      image: "/art/kali.jpg",
       summary:
-        "A paper-trading sandbox for India's National Stock Exchange: four algorithms on isolated ledgers, with HMM regime features, Kelly sizing and a daily post-close analysis job.",
+        "NSE paper-trading sandbox: four algorithms on isolated ledgers with HMM regimes, Kelly sizing, and daily post-close analysis.",
+      stack: ["Python", "HMM", "Kelly Sizing", "NSE"],
       link: "https://github.com/arukh281/stock",
       variant: "dark",
       deco: "lines",
       offset: true,
     },
     {
-      num: "07",
+      num: "09",
       title: ["Sensor", "Anomaly"],
       highlight: "Anomaly",
+      tag: "Turbine Telemetry",
+      image: "/art/sensor-anomaly.jpg",
       summary:
-        "Real-time anomaly detection on NASA C-MAPSS turbofan sensor data, with Isolation Forest, percentile alerting and a FastAPI inference API.",
+        "Real-time anomaly detection on NASA C-MAPSS turbofan sensor data with Isolation Forest, percentile alerting, and FastAPI.",
+      stack: ["Isolation Forest", "FastAPI", "C-MAPSS"],
       link: "https://github.com/arukh281/sensor-anomaly",
       variant: "dark",
       deco: "lines",
       offset: false,
     },
     {
-      num: "08",
+      num: "10",
       title: ["Swift", "Share"],
       highlight: null,
+      tag: "Encrypted Transfer",
+      image: "/art/swift-share.jpg",
       summary:
-        "Anonymous, encrypted file sharing with expiring access tokens, built on FastAPI, AES-GCM and AWS S3; the system behind my ICDSA 2025 paper.",
+        "Anonymous encrypted file sharing with expiring access tokens on FastAPI, AES-GCM, and AWS S3.",
+      stack: ["FastAPI", "AES-GCM", "AWS S3"],
       link: "https://github.com/arukh281/SwiftShare",
       variant: "accent",
       deco: "grid",
@@ -194,73 +236,57 @@ export const profile = {
   ] satisfies readonly CompactProject[],
   experience: [
     {
+      year: "Next",
+      role: "Family Business",
+      title: "Joining Jan 2027",
+      dates: "Post Dec 31",
+      line: "Operations, systems & growth.",
+    },
+    {
       year: "2026",
       role: "SSS Defence",
-      title: "Deep Learning Trainee, DeepTech Division",
-      dates: "Mar 2026 – Present",
-      line: "Learning how sound tells us what's in the sky.",
+      title: "DeepTech · ML, Network & Hardware",
+      dates: "Mar – Dec 31, 2026",
+      line: "49-mic acoustic detection & hardware deployment.",
     },
     {
       year: "2026",
-      role: "The Algorithm Lab",
-      title: "Co-founder and CTO",
-      dates: "Jun 2026 – Present",
-      line: "Building a startup's tech from scratch, as its only engineer.",
+      role: "Katidhan",
+      title: "Part-time Tech Consultant",
+      dates: "Ongoing",
+      line: "EWS dashboard for animal detection.",
+    },
+    {
+      year: "2026",
+      role: "Bairagi Films · Ortrovert · CRMs",
+      title: "Product & Creative Tech",
+      dates: "Ongoing",
+      line: "bairagifilms.com/tech, ortrovert.com & custom CRMs.",
     },
     {
       year: "2025",
-      role: "Intact Group",
-      title: "Automation Intern",
-      dates: "Jul 2025 – Mar 2026",
-      line: "Making releases smoother for everyone involved.",
-    },
-    {
-      year: "2025",
-      role: "IIT Roorkee",
-      title: "Research Intern",
-      dates: "Jun – Jul 2025",
-      line: "A summer asking questions about terrain from above.",
-    },
-    {
-      year: "2024",
-      role: "Startup Weekend",
-      title: null,
-      dates: null,
-      line: "160 people, 54 hours, one city.",
+      role: "Intact Group · IIT Roorkee",
+      title: "Automation & Research Intern",
+      dates: "2025 – 2026",
+      line: "Playwright QA & PolSAR terrain clustering.",
     },
     {
       year: "2022",
       role: "Manipal University Jaipur",
       title: "B.Tech Computer Science",
-      dates: "Sep 2022 – May 2026",
-      line: "CGPA 8.16.",
+      dates: "2022 – 2026",
+      line: "CGPA 8.16 · Startup Weekend Convener.",
     },
-  ],
+  ] satisfies readonly ExperienceItem[],
   // The patent is a published application. Never call it granted,
   // issued or awarded.
   ideas: [
     {
-      title:
-        "Unsupervised Approach for Classifying Volume Scattering for Surface Roughness and Potential Water-Ice Deposits",
-      venue: "IEEE InGARSS 2025 · pp. 594–⁠598",
-      role: null,
-      link: "https://ieeexplore.ieee.org/abstract/document/11583820/",
-      kind: "paper",
-    },
-    {
-      title:
-        "Beyond Nonce Uniqueness: A Cryptographic Evaluation of AES-GCM in Secure Anonymous File Sharing Systems",
-      venue: "ICDSA 2025 · Springer · pp. 323–⁠334",
-      role: "First author",
-      link: "https://doi.org/10.1007/978-3-032-15407-1_26",
-      kind: "paper",
-    },
-    {
       title: "Indian Patent Application No. 202511066102 A",
       venue: "Published application · 25 Jul 2025",
       role: "Patent pending",
-      link: null,
-      kind: "patent",
+      link: null as string | null,
+      kind: "patent" as const,
     },
   ],
   life: [

@@ -1,39 +1,44 @@
 import { profile } from "../data/profile";
 import Reveal from "./Reveal";
 
-const markClass: Record<(typeof profile.life)[number]["mark"], string> = {
-  wave: "life-mark-wave",
-  circle: "life-mark-circle",
-  path: "life-mark-path",
-  spiral: "life-mark-spiral",
+const artByMark: Record<(typeof profile.life)[number]["mark"], string> = {
+  wave: "/art/life-drum.jpg",
+  circle: "/art/life-lens.jpg",
+  path: "/art/life-road.jpg",
+  spiral: "/art/life-kitchen.jpg",
 };
 
 export default function Life() {
   return (
-    <section className="life" id="life">
-      <div className="life-inner">
+    <section className="evo-section" id="life">
+      <div className="evo-container">
         <Reveal>
-          <span className="index-tag">Index 05 — Off Screen</span>
-          <h2 className="life-title">Away from the screen</h2>
-          <p className="life-lead">
-            Rhythm, frames, roads, and good food keep me grounded.
-          </p>
+          <h2 className="evo-section-display">Off screen.</h2>
         </Reveal>
-        <div className="life-grid">
-          {profile.life.map((item, i) => (
-            <Reveal
-              key={item.word}
-              className="life-quadrant"
-              delay={i * 70}
-            >
-              <div
-                className={`life-mark ${markClass[item.mark]}`}
-                aria-hidden
-              />
-              <h3 className="life-word">{item.word}</h3>
-              <p className="life-line">{item.line}</p>
-            </Reveal>
-          ))}
+
+        <div className="evo-life-layout">
+          <Reveal>
+            <p className="life-lead">
+              Rhythm, frames, roads &amp; kitchen.
+            </p>
+          </Reveal>
+
+          <div className="life-grid">
+            {profile.life.map((item, i) => (
+              <Reveal key={item.word} className="life-quadrant" delay={i * 60}>
+                <div className="life-thumb" aria-hidden>
+                  <img
+                    className="life-thumb-img"
+                    src={artByMark[item.mark]}
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <h3 className="life-word">{item.word.toLowerCase()}</h3>
+                <p className="life-line">{item.line}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

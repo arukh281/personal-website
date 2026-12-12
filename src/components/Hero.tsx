@@ -1,57 +1,67 @@
 import { CSSProperties } from "react";
 import { profile } from "../data/profile";
+import HeroAbstract from "./HeroAbstract";
 import { ArrowDown } from "./Icons";
 
 export default function Hero() {
-  const { tagline } = profile;
+  const lines = [
+    profile.tagline.line1,
+    profile.tagline.accent,
+    profile.tagline.line2,
+  ].filter(Boolean);
 
   return (
-    <section className="hero" id="top">
-      <div className="hero-viewfinder" aria-hidden />
-      <div className="hero-rhythm" aria-hidden />
-      <div className="hero-inner">
-        <span className="hero-greeting hero-animate">Hello —</span>
-        <h1 className="hero-name">
-          <span
-            className="hero-name-line hero-animate"
-            style={{ "--i": 0 } as CSSProperties}
-          >
-            ARA
-          </span>
-          <span
-            className="hero-name-line hero-animate hero-name-accent"
-            style={{ "--i": 1 } as CSSProperties}
-          >
-            DHYA
-          </span>
-          <span
-            className="hero-name-line hero-animate"
-            style={{ "--i": 2 } as CSSProperties}
-          >
-            KHANDEL
-          </span>
-          <span
-            className="hero-name-line hero-animate hero-name-outline"
-            style={{ "--i": 3 } as CSSProperties}
-          >
-            WAL
-          </span>
+    <section className="evo-hero evo-hero-fullscreen" id="top">
+      <HeroAbstract />
+      <div className="evo-hero-scrim" aria-hidden />
+
+      <div className="evo-container evo-hero-foreground">
+        <h1 className="evo-hero-title">
+          {lines.map((line, lineIdx) => (
+            <span className="evo-hero-line-mask" key={line}>
+              <span className="evo-hero-title-line">
+                {line.split("").map((ch, charIdx) => (
+                  <span
+                    key={`${line}-${charIdx}`}
+                    className="evo-pixel-char"
+                    style={
+                      {
+                        "--i": lineIdx * 8 + charIdx,
+                      } as CSSProperties
+                    }
+                  >
+                    {ch === " " ? "\u00A0" : ch}
+                  </span>
+                ))}
+              </span>
+            </span>
+          ))}
         </h1>
+
         <div
-          className="hero-tagline-box hero-animate"
-          style={{ "--i": 4 } as CSSProperties}
+          className="evo-hero-subrow evo-hero-animate"
+          style={{ "--i": 3 } as CSSProperties}
         >
-          <p className="hero-tagline">
-            {tagline.line1}
-            <br />
-            <span className="hero-tagline-accent">{tagline.accent}</span>
-            <br />
-            {tagline.line2}
+          <p className="evo-hero-meta" style={{ marginTop: 0 }}>
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="evo-link-underline"
+              style={{ padding: "2px 0", fontWeight: 600 }}
+            >
+              github.com/arukh281
+            </a>
           </p>
-          <a className="hero-cta" href="#about">
-            Explore
-            <ArrowDown />
-          </a>
+          <div className="evo-hero-actions">
+            <a className="evo-pill-btn evo-pill-btn-solid" href="#mosaic">
+              Design work
+              <ArrowDown />
+            </a>
+            <a className="evo-pill-btn evo-pill-btn-glass" href="#work">
+              Engineering
+            </a>
+          </div>
         </div>
       </div>
     </section>

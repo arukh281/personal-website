@@ -29,6 +29,7 @@ backup/
 .env
 ._*
 .vercel
+.wrangler
 
 # Playwright output
 test-results/

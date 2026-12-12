@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-export function useScrollSpy(sectionIds: string[], offset = 100) {
-  const [active, setActive] = useState(sectionIds[0] ?? "");
+export function useScrollSpy(sectionIds: string[], offset = 120) {
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const sections = sectionIds
@@ -10,24 +10,32 @@ export function useScrollSpy(sectionIds: string[], offset = 100) {
 
     if (sections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]) {
-          setActive(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: `-${offset}px 0px -55% 0px`,
-        threshold: [0, 0.15, 0.35, 0.6],
+    const updateActive = () => {
+      if (window.scrollY < 160) {
+        setActive("");
+        return;
       }
-    );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+      const scrollLine = window.scrollY + offset;
+      let current = "";
+      for (const section of sections) {
+        if (section.offsetTop <= scrollLine) {
+          current = section.id;
+        }
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+        current = sections[sections.length - 1].id;
+      }
+      setActive(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, [sectionIds, offset]);
 
   return active;
