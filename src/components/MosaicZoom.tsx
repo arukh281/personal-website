@@ -40,7 +40,7 @@ const TILES: MosaicTile[] = [
   { id: "m11", title: "Fidelity HS", meta: "fidelityhs.com · Under development", href: "https://fidelityhs.com/" },
   { id: "m12", title: "Fidnova", meta: "fidnova.com", href: "https://fidnova.com" },
   { id: "m13", title: "Bloqcube", meta: "bloqcube.com", href: "https://bloqcube.com/" },
-  { id: "m14", title: "Lawyers Space", meta: "lawyers-space.workers.dev", href: "https://lawyers-space.outreach-lawyersspace.workers.dev" },
+  { id: "m14", title: "Arden Kaul", meta: "arden-kaul-demo.vercel.app", href: "https://arden-kaul-demo.vercel.app" },
   { id: "m15", title: "Bairagi Films", meta: "bairagifilms.com", href: "https://bairagifilms.com", screen: "/screens/bairagi.png" },
 ];
 
