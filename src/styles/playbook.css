@@ -603,12 +603,6 @@ body.is-loaded .evo-pixel-char {
   image-rendering: crisp-edges;
 }
 
-.evo-hero-motion-btn {
-  position: absolute;
-  right: 28px;
-  bottom: 28px;
-  z-index: 4;
-}
 
 .evo-hero-line-mask {
   display: block;

@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { PauseIcon, PlayIcon } from "./Icons";
+import { useEffect, useRef } from "react";
 
 type Mote = {
   x: number;
@@ -15,12 +14,6 @@ export default function HeroAbstract() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerRef = useRef({ x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 });
-  const [playing, setPlaying] = useState(true);
-  const playingRef = useRef(true);
-
-  useEffect(() => {
-    playingRef.current = playing;
-  }, [playing]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -69,7 +62,7 @@ export default function HeroAbstract() {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
-      if (playingRef.current) t += dt;
+      t += dt;
 
       const p = pointerRef.current;
       p.x += (p.tx - p.x) * 0.055;
@@ -98,12 +91,10 @@ export default function HeroAbstract() {
 
       // Square pixel morning light motes
       for (const m of motes) {
-        if (playingRef.current) {
-          m.x += m.vx * dt;
-          m.y += m.vy * dt;
-          if (m.x > 1.04) m.x = -0.04;
-          if (m.y < -0.04) m.y = 1.04;
-        }
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+        if (m.x > 1.04) m.x = -0.04;
+        if (m.y < -0.04) m.y = 1.04;
         const twinkle = 0.5 + 0.5 * Math.sin(t * 2.1 + m.phase);
         ctx.fillStyle = `rgba(255, 252, 230, ${(m.alpha * twinkle).toFixed(3)})`;
         const snapX = Math.round((m.x * w) / 4) * 4;
@@ -140,14 +131,6 @@ export default function HeroAbstract() {
         className="evo-abstract-canvas evo-pixel-canvas"
         aria-label="Pixelated mountain terrace observatory artwork"
       />
-      <button
-        type="button"
-        className="evo-media-ctrl evo-hero-motion-btn"
-        onClick={() => setPlaying((p) => !p)}
-        aria-label={playing ? "Pause motion" : "Play motion"}
-      >
-        {playing ? <PauseIcon /> : <PlayIcon />}
-      </button>
     </div>
   );
 }
