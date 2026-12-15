@@ -507,6 +507,9 @@ button {
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  /* Fallback: the artwork shows even if the canvas never draws it (seen in Safari). */
+  background: #bcd8ee url("/art/hero-terrace.jpg") center 85% / cover no-repeat;
+  image-rendering: pixelated;
 }
 
 .evo-hero-scrim {
@@ -1213,7 +1216,7 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
 .evo-mosaic-grid {
   --s: var(--scrub, 0);
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 1.8vw, 28px);
   width: min(94vw, 1580px);
   flex-shrink: 0;
@@ -2907,7 +2910,7 @@ html.dark .tone-accent {
   }
 
   .evo-mosaic-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 94vw;
     gap: 8px;
     transform: scale(calc(2.1 - var(--s) * 1.1));
