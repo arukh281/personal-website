@@ -1197,7 +1197,7 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
    =========================== */
 .evo-mosaic-section {
   position: relative;
-  height: 195vh;
+  height: 320vh;
   margin-top: 24px;
 }
 
@@ -1214,7 +1214,7 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
 }
 
 .evo-mosaic-grid {
-  --s: var(--scrub, 0);
+  --s: clamp(0, calc(var(--scrub, 0) / 0.6), 1);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 1.8vw, 28px);
@@ -2902,7 +2902,7 @@ html.dark .tone-accent {
   }
 
   .evo-mosaic-section {
-    height: 135vh;
+    height: 220vh;
   }
 
   .evo-mosaic-sticky {
