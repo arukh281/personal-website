@@ -37,9 +37,6 @@ const TILES: MosaicTile[] = [
   },
   { id: "m10", title: "Mittal Advisory", meta: "mittaladvisory.in", href: "https://mittaladvisory.in/", screen: "/screens/mittal.jpg" },
 
-  { id: "m11", title: "Fidelity HS", meta: "fidelityhs.com · Under development", href: "https://fidelityhs.com/", screen: "/screens/fidelity.jpg" },
-  { id: "m12", title: "Fidnova", meta: "fidnova.com", href: "https://fidnova.com", screen: "/screens/fidnova.jpg" },
-  { id: "m13", title: "Bloqcube", meta: "bloqcube.com", href: "https://bloqcube.com/", screen: "/screens/bloqcube.jpg" },
   { id: "m14", title: "Arden Kaul", meta: "arden-kaul-demo.vercel.app", href: "https://arden-kaul-demo.vercel.app", screen: "/screens/arden.jpg" },
   { id: "m15", title: "Bairagi Films", meta: "bairagifilms.com", href: "https://bairagifilms.com", screen: "/screens/bairagi.png" },
 ];

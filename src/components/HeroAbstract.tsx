@@ -71,6 +71,9 @@ export default function HeroAbstract() {
       const w = canvas.width;
       const h = canvas.height;
 
+      // Clear every frame so the light motes never leave trails, even before the artwork loads.
+      ctx.clearRect(0, 0, w, h);
+
       if (img.complete && img.naturalWidth > 0 && pxCtx) {
         const pw = pxCanvas.width;
         const ph = pxCanvas.height;
@@ -85,7 +88,6 @@ export default function HeroAbstract() {
         pxCtx.drawImage(img, dx, dy, dw, dh);
 
         ctx.imageSmoothingEnabled = false;
-        ctx.clearRect(0, 0, w, h);
         ctx.drawImage(pxCanvas, 0, 0, pw, ph, 0, 0, w, h);
       }
 
