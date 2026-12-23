@@ -1,5 +1,5 @@
 import { profile } from "../data/profile";
-import { ArrowDown } from "./Icons";
+import { ArrowDown, ArrowForward } from "./Icons";
 import PixelDissolveEdge from "./PixelDissolveEdge";
 import Reveal from "./Reveal";
 
@@ -104,7 +104,7 @@ export default function Contact() {
               className="evo-footer-btn evo-footer-btn-primary"
               href={`mailto:${links.email}`}
             >
-              Get in touch
+              Hire me
             </a>
             {profile.cvs.map((cv) => (
               <a
@@ -118,6 +118,15 @@ export default function Contact() {
                 <ArrowDown />
               </a>
             ))}
+            <a
+              className="evo-footer-btn evo-footer-btn-glass"
+              href="https://www.fiverr.com/aruu_kh"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Fiverr</span>
+              <ArrowForward />
+            </a>
           </div>
         </Reveal>
       </div>

@@ -156,7 +156,7 @@ export const profile = {
       num: "06",
       title: ["Ortrovert"],
       highlight: "Ortrovert",
-      tag: "Co-founder & CTO",
+      tag: "Co-founder",
       summary:
         "Multi-agent marketing platform that audits websites, plans campaigns and critiques content.",
       detail:

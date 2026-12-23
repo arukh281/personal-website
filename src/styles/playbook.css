@@ -587,6 +587,21 @@ body.is-loaded .evo-pixel-char {
   color: #2f2d2b;
 }
 
+.evo-hero-github {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  color: #111111;
+  font-weight: 600;
+}
+
+.evo-hero-github:hover {
+  background: #ffffff;
+  border-color: #111111;
+}
+
 .evo-hero .evo-pill-btn-glass {
   background: rgba(255, 255, 255, 0.82);
   color: #111111;
@@ -1204,12 +1219,11 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
 }
 
 /* ===========================
-   Sticky Scroll-Scrubbed 5x3 Mosaic (16:10 screen shape, caption below)
+   Sticky Scroll-Scrubbed 4x3 Mosaic (16:10 screen shape, caption below)
    =========================== */
 .evo-mosaic-section {
   position: relative;
-  height: 320vh;
-  margin-top: 24px;
+  height: 300vh;
 }
 
 .evo-mosaic-sticky {
@@ -1217,8 +1231,24 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
   top: 0;
   width: 100%;
   height: 100vh;
+  height: 100svh;
   padding-top: var(--app-header-height);
+  display: flex;
+  flex-direction: column;
+}
+
+.evo-mosaic-sticky .evo-section-display {
+  margin: 12px 0;
+  font-size: clamp(40px, min(6.6vw, 9vh), 96px);
+}
+
+/* Tiles zoom inside this box, so they never run under the heading or header. */
+.evo-mosaic-stage {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 16px;
   overflow: hidden;
+  container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1229,11 +1259,13 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 1.8vw, 28px);
-  width: min(94vw, 1580px);
+  /* Never wider than what lets all three rows and captions fit the height. */
+  width: min(94cqw, 1580px, calc(213cqh - 345px));
   flex-shrink: 0;
   align-items: start;
-  transform-origin: center center;
-  transform: scale(calc(2.9 - var(--s) * 1.9));
+  /* Zoom from the top edge so the first row is never cut off. */
+  transform-origin: center top;
+  transform: scale(calc(1.4 - var(--s) * 0.4));
   will-change: transform;
 }
 
@@ -1241,16 +1273,9 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
   text-decoration: none;
   color: var(--fg-primary);
-  transition: opacity 0.12s linear;
-  opacity: clamp(0, calc(var(--s) * 1.5), 1);
-}
-
-.evo-mosaic-tile.is-center {
-  opacity: 1;
-  position: relative;
-  z-index: 4;
 }
 
 .evo-mosaic-screen {
@@ -1578,11 +1603,27 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
 }
 
 .work-body-tag {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6em;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 18px;
   font-weight: 600;
-  color: var(--fg-accent);
-  letter-spacing: 0.02em;
+  color: var(--color-blue-600);
+}
+
+html.dark .work-body-tag {
+  color: var(--color-blue-300);
+}
+
+.work-body-tag > span {
+  white-space: nowrap;
+}
+
+.work-body-tag > span:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.6em;
 }
 
 .work-body-title {
@@ -1613,7 +1654,7 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
 
 .work-feature-status {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--fg-secondary);
 }
 
@@ -1923,14 +1964,31 @@ html.dark .tone-accent {
   color: rgba(255, 255, 255, 0.72);
 }
 
+.evo-stack-section {
+  padding-top: clamp(40px, 4vw, 56px);
+  padding-bottom: 0;
+}
+
 .evo-stack-index {
   max-width: 960px;
-  margin: 14px auto 0;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 18px;
-  color: var(--fg-secondary);
+  margin: 16px auto 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.evo-stack-index li {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--fg-primary);
 }
 
 .work-erp-mock {
@@ -2262,7 +2320,7 @@ html.dark .tone-accent {
 
 .git-h-sub {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--fg-secondary);
   line-height: 1.3;
   margin-top: 2px;
@@ -2274,6 +2332,69 @@ html.dark .tone-accent {
 
 .git-h-node-btn:hover .git-h-label-wrap {
   transform: translateX(-50%) translateY(-2px);
+}
+
+.tl-list {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  position: relative;
+  padding: 0 0 22px 28px;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--border-medium);
+}
+
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.tl-item:last-child::before {
+  display: none;
+}
+
+.tl-item::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-strong);
+}
+
+.tl-item.is-live::after {
+  background: var(--fg-accent);
+  border-color: var(--fg-accent);
+}
+
+.tl-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.tl-sub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-secondary);
 }
 
 .git-h-readout {
@@ -2660,8 +2781,8 @@ html.dark .tone-accent {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 130px;
-  background: linear-gradient(180deg, rgba(16, 28, 12, 0) 0%, rgba(16, 28, 12, 0.62) 100%);
+  height: 170px;
+  background: linear-gradient(180deg, rgba(10, 18, 8, 0) 0%, rgba(10, 18, 8, 0.72) 45%, rgba(10, 18, 8, 0.86) 100%);
   pointer-events: none;
   z-index: 2;
 }
@@ -2688,11 +2809,11 @@ html.dark .tone-accent {
 
 .evo-footer-badge {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(10, 18, 8, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.34);
   backdrop-filter: blur(8px);
   color: #ffffff;
@@ -2700,9 +2821,9 @@ html.dark .tone-accent {
 
 .evo-footer-legal {
   margin: 0;
-  font-size: 12px;
-  line-height: 18px;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  line-height: 20px;
+  color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
@@ -2739,9 +2860,9 @@ html.dark .tone-accent {
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
@@ -2847,10 +2968,6 @@ html.dark .tone-accent {
     gap: 6px;
   }
 
-  .evo-mosaic-grid {
-    transform: scale(calc(2.35 - var(--s) * 1.35));
-  }
-
   .life-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2948,29 +3065,6 @@ html.dark .tone-accent {
     padding: 14px 14px;
   }
 
-  .evo-mosaic-section {
-    height: 220vh;
-  }
-
-  .evo-mosaic-sticky {
-    min-height: 360px;
-  }
-
-  .evo-mosaic-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    width: 94vw;
-    gap: 8px;
-    transform: scale(calc(2.1 - var(--s) * 1.1));
-  }
-
-  .evo-mosaic-tile-title {
-    font-size: 10px;
-  }
-
-  .evo-mosaic-tile-meta {
-    font-size: 9px;
-  }
-
   .life-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
@@ -2980,6 +3074,10 @@ html.dark .tone-accent {
     width: 92vw;
   }
 
+  .evo-footer-grass-scrim {
+    height: 260px;
+  }
+
   .evo-footer-bottom-bar {
     flex-direction: column;
     align-items: flex-start;
@@ -2987,6 +3085,174 @@ html.dark .tone-accent {
 
   .evo-footer-bottom-right {
     align-items: flex-start;
+  }
+}
+
+/* Tablet portrait: 3 columns fill the tall screen better than 4. */
+@media (min-width: 768px) and (max-width: 1080px) and (orientation: portrait) {
+  .evo-mosaic-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(94cqw, calc(120cqh - 250px));
+  }
+}
+
+/* Phones: a plain grid, no pinning or zoom. */
+@media (max-width: 767px) {
+  .evo-mosaic-section {
+    height: auto;
+    padding-top: 48px;
+  }
+
+  .evo-mosaic-sticky {
+    position: static;
+    height: auto;
+    padding-top: 0;
+    display: block;
+  }
+
+  .evo-mosaic-sticky .evo-section-display {
+    margin: 0 0 24px;
+  }
+
+  .evo-mosaic-stage {
+    display: block;
+    margin: 0;
+    overflow: visible;
+    container-type: normal;
+    padding: 0 var(--evo-grid-outside-gutter);
+  }
+
+  .evo-mosaic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+    width: 100%;
+    transform: none;
+    will-change: auto;
+  }
+
+  .evo-mosaic-tile {
+    gap: 8px;
+  }
+
+  .evo-mosaic-tile-title {
+    font-size: 14px;
+  }
+
+  .evo-mosaic-tile-meta {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .evo-mosaic-phones {
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  /* Engineering: thumbnail beside the title, summary underneath */
+  .work-features {
+    gap: 0;
+  }
+
+  .work-feature {
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-areas:
+      "thumb head"
+      "summary summary"
+      "foot foot";
+    gap: 8px 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .work-feature-visual {
+    grid-area: thumb;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+  }
+
+  .work-feature-body {
+    display: contents;
+  }
+
+  .work-body-head {
+    grid-area: head;
+    align-self: center;
+    min-width: 0;
+  }
+
+  .work-body-title {
+    font-size: 18px;
+  }
+
+  .work-feature-summary {
+    grid-area: summary;
+    line-height: 20px;
+  }
+
+  .work-feature-foot {
+    grid-area: foot;
+    margin: 0;
+  }
+
+  /* The ledger mock is too small to read as a thumbnail: show it as bars. */
+  .work-erp-mock {
+    padding: 10px;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .work-erp-bar {
+    display: none;
+  }
+
+  .work-erp-row {
+    display: block;
+    height: 7px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .work-erp-row > span {
+    display: none;
+  }
+
+  .work-subhead {
+    margin: 32px 0 4px;
+  }
+
+  .work-subhead-title {
+    font-size: 22px;
+  }
+
+  .life-folio {
+    padding: 14px 14px 14px 20px;
+    gap: 12px;
+  }
+
+  .life-folio-head {
+    padding-bottom: 10px;
+  }
+}
+
+/* The branch graph needs about 960px: below that, show a vertical list. */
+@media (max-width: 1023px) {
+  .git-h-scroll {
+    display: none;
+  }
+
+  .tl-list {
+    display: block;
+  }
+}
+
+/* No scroll effect to hold for, so no extra scroll length. */
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .evo-mosaic-section {
+    height: auto;
+  }
+
+  .evo-mosaic-sticky {
+    position: relative;
   }
 }
 

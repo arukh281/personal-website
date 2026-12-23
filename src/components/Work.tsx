@@ -76,7 +76,9 @@ function FeatureCard({ project }: { project: FeatureProject }) {
             {project.title.join(" ")}
           </h3>
           <span className="work-body-tag">
-            {project.tag} · {project.stack.slice(0, 3).join(" · ")}
+            {[project.tag, ...project.stack.slice(0, 3)].map((label) => (
+              <span key={label}>{label}</span>
+            ))}
           </span>
         </div>
 

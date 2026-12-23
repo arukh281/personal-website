@@ -49,8 +49,7 @@ export default function Hero() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="evo-link-underline"
-              style={{ padding: "2px 0", fontWeight: 600 }}
+              className="evo-hero-github"
             >
               github.com/arukh281
             </a>

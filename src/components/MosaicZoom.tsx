@@ -50,9 +50,15 @@ export default function MosaicZoom() {
       ref={trackRef}
       id="mosaic"
       className="evo-mosaic-section"
-      aria-label="Design screens scroll showcase"
+      aria-labelledby="mosaic-title"
     >
       <div className="evo-mosaic-sticky">
+        <div className="evo-container">
+          <h2 className="evo-section-display" id="mosaic-title">
+            Design.
+          </h2>
+        </div>
+        <div className="evo-mosaic-stage">
         <div className="evo-mosaic-grid">
           {TILES.map((tile) => {
             const cardContent = (
@@ -100,6 +106,7 @@ export default function MosaicZoom() {
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </section>

@@ -150,7 +150,7 @@ export default function ColorFlipGrid() {
   };
 
   return (
-    <section className="evo-section" aria-label="Technical stack">
+    <section className="evo-section evo-stack-section" aria-label="Technical stack">
       <div className="evo-container">
         <Reveal>
           <div className="evo-flip-mosaic">
@@ -214,7 +214,11 @@ export default function ColorFlipGrid() {
               );
             })}
           </div>
-          <p className="evo-stack-index">{STACK_NAMES.join(" · ")}</p>
+          <ul className="evo-stack-index">
+            {STACK_NAMES.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>
