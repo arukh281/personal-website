@@ -16,10 +16,12 @@ type MosaicTile = {
 const TILES: MosaicTile[] = [
   { id: "m1", title: "Ayati Group", meta: "ayatigroup.com", href: "https://ayatigroup.com", screen: "/screens/ayati.jpg", desc: "A site for a home builder in Noida and Greater Noida, built around documented pricing, fixed timelines and a simple way to book a visit." },
   { id: "m2", title: "Shilpang", meta: "shilpang.com", href: "https://shilpang.com", screen: "/screens/shilpang.jpg", desc: "A catalogue for a Delhi supplier of garment trims, with product images cut out from phone photos and a WhatsApp quote button on every page." },
+  { id: "m16", title: "Gareeb Ki Gullak", meta: "gareebkigullak.org", href: "https://gareebkigullak.org", screen: "/screens/gullak.jpg", desc: "Logo and site for an NGO that turns small donations into medical, education and digital help, told as a short scroll story." },
   { id: "m3", title: "TourWithMe", meta: "tourwithme-preview.vercel.app", href: "https://tourwithme-preview.vercel.app/", screen: "/screens/tourwithme.jpg", desc: "Built a new site for a travel company's treks, yatras and expeditions, with trips browsable by place and an editor for the owner." },
   { id: "m4", title: "BBRE India", meta: "bbreindia.com", href: "https://bbreindia.com", screen: "/screens/bbre.jpg", desc: "A site for an office leasing advisory in Gurgaon and Delhi NCR, with separate pages for occupiers, owners and investors." },
   { id: "m5", title: "Foundation Inc", meta: "foundationinc.in", href: "https://foundationinc.in/", screen: "/screens/foundation.jpg", desc: "A site for a Gurgaon office fit-out company that answers buyers' worries about budget, dates and vendors before showing the work." },
   { id: "m6", title: "Rangos Bakes", meta: "rangosbakes.com", href: "https://rangosbakes.com", screen: "/screens/rangos.jpg", desc: "A one-page ordering site for a small cookie bakery: pick flavours, build a box and order in a few taps on a phone." },
+  { id: "m17", title: "Fidelity Health Services", meta: "Homepage redesign preview", href: "https://fidelity-homepage-preview.vercel.app", screen: "/screens/fidelity.jpg", desc: "A redesign for a drug safety and regulatory services company, with a 3D globe that turns to each of its offices as you scroll." },
   { id: "m7", title: "Milkbar 1965", meta: "milkbar1965.com", href: "https://milkbar1965.com", screen: "/screens/milkbar.jpg", desc: "A site for a Roorkee bakery and sweet shop open since 1965, where the cart turns into a ready-to-send WhatsApp order." },
   { id: "m8", title: "Ortrovert", meta: "ortrovert.com", href: "https://ortrovert.com", screen: "/screens/ortrovert.png", focus: "center 85%", desc: "The site for the AI marketing company I co-founded. You walk in through a door and can run a free audit of your website." },
   { id: "m9", title: "Outora", meta: "App Design", phones: ["/screens/outora-home.png", "/screens/outora-merchant.png"], desc: "App design for a going-out booking marketplace in Sonipat: brand, Figma kit, customer screens and a merchant screen. Design only, no code." },
@@ -29,8 +31,8 @@ const TILES: MosaicTile[] = [
 ];
 
 // Scroll lengths as a share of the pinned height. The section height in
-// playbook.css is 100 + 12 * 42 + 70 + 80 = 754svh: keep the two in step.
-const STEP = 0.42;
+// playbook.css is 100 + 14 * 36 + 70 + 80 = 754svh: keep the two in step.
+const STEP = 0.36;
 const FINALE = 0.7;
 
 // The pinned story needs room for two columns and a 3-row grid.

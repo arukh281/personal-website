@@ -1247,7 +1247,7 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
   color: var(--fg-primary);
 }
 
-/* 100 + 12 * 42 (projects) + 70 (finale) + 80 (hold). See MosaicZoom.tsx. */
+/* 100 + 14 * 36 (projects) + 70 (finale) + 80 (hold). See MosaicZoom.tsx. */
 .evo-mosaic-section.is-story {
   height: 754vh;
   height: 754svh;
@@ -1289,13 +1289,13 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
 }
 
 .is-story .evo-mosaic-grid {
-  --columns: 4;
+  --columns: 5;
   --gap: clamp(14px, 1.8vw, 28px);
   /* Height left for each screenshot after captions (46px) and row gaps. */
   --shot: calc((100cqh - 2 * 14px - 3 * 46px) / 3);
   /* Tiles span the full width. When height is short, screenshots get a
      little wider than 16:10 (never past 2:1) instead of getting tiny. */
-  --tile: min(calc((100cqw - 3 * var(--gap)) / 4), calc(var(--shot) * 2));
+  --tile: min(calc((100cqw - 4 * var(--gap)) / 5), calc(var(--shot) * 2));
   grid-template-columns: repeat(var(--columns), var(--tile));
   justify-content: space-between;
   row-gap: 14px;
@@ -1324,6 +1324,15 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
 .is-story .evo-mosaic-tile:last-child .evo-mosaic-screen,
 .is-story .evo-mosaic-tile:last-child .evo-mosaic-caption {
   opacity: 0;
+}
+
+/* One line each, so a long domain never runs into the tile below. */
+.is-story .evo-mosaic-tile-title,
+.is-story .evo-mosaic-tile-meta {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .is-story.is-grid .evo-mosaic-grid {
@@ -3259,9 +3268,9 @@ html.dark .tone-accent {
   }
 
   .is-story .evo-mosaic-grid {
-    --columns: 3;
+    --columns: 4;
     --shot: calc((100cqh - 3 * 14px - 4 * 46px) / 4);
-    --tile: min(calc((100cqw - 2 * var(--gap)) / 3), calc(var(--shot) * 2));
+    --tile: min(calc((100cqw - 3 * var(--gap)) / 4), calc(var(--shot) * 2));
   }
 
   .mz-story {

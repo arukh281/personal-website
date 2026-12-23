@@ -14,6 +14,8 @@ const SITES = {
   fidnova: "https://fidnova.com",
   bloqcube: "https://bloqcube.com/",
   arden: "https://arden-kaul-demo.vercel.app",
+  gullak: "https://gareebkigullak.org",
+  fidelity: "https://fidelity-homepage-preview.vercel.app",
 };
 const only = process.argv.slice(2);
 const wait = Number(process.env.WAIT || 4000);
