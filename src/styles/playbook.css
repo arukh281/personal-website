@@ -492,10 +492,10 @@ button {
    =========================== */
 .evo-hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh + clamp(72px, 6.6vw, 110px));
+  min-height: calc(100svh + clamp(72px, 6.6vw, 110px));
   padding-top: calc(var(--app-header-height) + 64px);
-  padding-bottom: 64px;
+  padding-bottom: clamp(136px, 11vw, 180px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -606,6 +606,17 @@ body.is-loaded .evo-pixel-char {
   image-rendering: crisp-edges;
 }
 
+
+.evo-hero-dissolve-mask {
+  position: absolute;
+  left: -1px;
+  bottom: -2px;
+  width: calc(100% + 2px);
+  height: clamp(64px, 6.2vw, 102px);
+  display: block;
+  z-index: 3;
+  pointer-events: none;
+}
 
 .evo-hero-line-mask {
   display: block;
@@ -2413,46 +2424,93 @@ html.dark .tone-accent {
 }
 
 /* ===========================
-   Life / Playbook Carousel Grid (Screenshot 89)
+   Off Screen — Cofounder Folio Cards
    =========================== */
-.evo-life-layout {
-  display: grid;
-  grid-template-columns: minmax(220px, 302px) 1fr;
-  gap: clamp(28px, 4vw, 56px);
-  align-items: start;
+.life-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(28px, 3.6vw, 48px);
 }
 
 .life-lead {
   margin: 0;
-  font-size: 20px;
-  line-height: 28px;
-  color: var(--fg-primary);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--fg-secondary);
 }
 
 .life-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(16px, 2vw, 24px);
 }
 
-.life-quadrant {
+.life-folio {
+  position: relative;
+  border-radius: 16px;
+  padding: clamp(18px, 2vw, 24px) clamp(18px, 2vw, 24px) clamp(18px, 2vw, 24px) clamp(24px, 2.4vw, 30px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+  height: 100%;
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-2),
+    border-color 0.25s var(--ease-1),
+    box-shadow 0.35s var(--ease-2);
+}
+
+.life-folio-spine {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-subtle);
+  pointer-events: none;
+}
+
+.life-folio:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-medium);
+}
+
+.life-folio-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.life-folio-index {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-secondary);
+  margin-bottom: 6px;
+}
+
+.life-word {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-transform: capitalize;
+  color: var(--fg-primary);
 }
 
 .life-thumb {
   aspect-ratio: 1 / 1;
-  border-radius: var(--radius-xl);
+  border-radius: 10px;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  background: var(--bg-elevated);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.35s var(--ease-2);
+  background: var(--bg-secondary);
 }
 
 .life-thumb-img {
@@ -2463,26 +2521,14 @@ html.dark .tone-accent {
   transition: transform 0.55s var(--ease-2);
 }
 
-.life-quadrant:hover .life-thumb {
-  transform: translateY(-4px);
-}
-
-.life-quadrant:hover .life-thumb-img {
-  transform: scale(1.04);
-}
-
-.life-word {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-transform: capitalize;
+.life-folio:hover .life-thumb-img {
+  transform: scale(1.045);
 }
 
 .life-line {
-  margin: -8px 0 0;
-  font-size: 14px;
-  line-height: 20px;
+  margin: auto 0 0;
+  font-size: 13px;
+  line-height: 19px;
   color: var(--fg-secondary);
 }
 
@@ -2594,7 +2640,8 @@ html.dark .tone-accent {
   pointer-events: none;
 }
 
-.evo-footer-dissolve-cell {
+.evo-footer-dissolve-cell,
+.evo-dissolve-cell {
   fill: var(--bg-primary);
 }
 
@@ -2804,8 +2851,8 @@ html.dark .tone-accent {
     transform: scale(calc(2.35 - var(--s) * 1.35));
   }
 
-  .evo-life-layout {
-    grid-template-columns: 1fr;
+  .life-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

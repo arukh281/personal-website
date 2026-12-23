@@ -16,16 +16,14 @@ export default function Life() {
           <h2 className="evo-section-display">Off screen.</h2>
         </Reveal>
 
-        <div className="evo-life-layout">
-          <Reveal>
-            <p className="life-lead">
-              Rhythm, frames, roads &amp; kitchen.
-            </p>
-          </Reveal>
-
-          <div className="life-grid">
-            {profile.life.map((item, i) => (
-              <Reveal key={item.word} className="life-quadrant" delay={i * 60}>
+        <div className="life-grid">
+          {profile.life.map((item, i) => (
+            <Reveal key={item.word} className="life-folio-wrap" delay={i * 60}>
+              <article className="life-folio">
+                <div className="life-folio-spine" aria-hidden />
+                <div className="life-folio-head">
+                  <h3 className="life-word">{item.word.toLowerCase()}</h3>
+                </div>
                 <div className="life-thumb" aria-hidden>
                   <img
                     className="life-thumb-img"
@@ -34,11 +32,9 @@ export default function Life() {
                     loading="lazy"
                   />
                 </div>
-                <h3 className="life-word">{item.word.toLowerCase()}</h3>
-                <p className="life-line">{item.line}</p>
-              </Reveal>
-            ))}
-          </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

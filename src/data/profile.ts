@@ -293,7 +293,7 @@ export const profile = {
     { word: "DRUM", line: "Rhythm and timing", mark: "wave" as const },
     { word: "LENS", line: "Light and composition", mark: "circle" as const },
     { word: "ROAD", line: "Places and perspective", mark: "path" as const },
-    { word: "KITCHEN", line: "Experiment and taste", mark: "spiral" as const },
+    { word: "COOKING", line: "Experiment and taste", mark: "spiral" as const },
   ],
   education:
     "Manipal University Jaipur — B.Tech Computer Science · CGPA 8.16",
