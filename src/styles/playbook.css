@@ -1219,14 +1219,42 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
 }
 
 /* ===========================
-   Sticky Scroll-Scrubbed 4x3 Mosaic (16:10 screen shape, caption below)
+   Design: a plain grid, or (.is-story) a pinned scroll story
    =========================== */
 .evo-mosaic-section {
   position: relative;
-  height: 300vh;
+  /* Clears the fixed header when jumped to from the nav. */
+  padding-top: clamp(96px, 8vw, 112px);
 }
 
-.evo-mosaic-sticky {
+.evo-mosaic-sticky .evo-section-display {
+  margin: 0 0 calc(0.2em + 26px);
+}
+
+.evo-mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 28px);
+  align-items: start;
+}
+
+.evo-mosaic-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--fg-primary);
+}
+
+/* 100 + 12 * 42 (projects) + 70 (finale) + 80 (hold). See MosaicZoom.tsx. */
+.evo-mosaic-section.is-story {
+  height: 754vh;
+  height: 754svh;
+  padding-top: 0;
+}
+
+.is-story .evo-mosaic-sticky {
   position: sticky;
   top: 0;
   width: 100%;
@@ -1237,45 +1265,201 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
   flex-direction: column;
 }
 
-.evo-mosaic-sticky .evo-section-display {
-  margin: 12px 0;
-  font-size: clamp(40px, min(6.6vw, 9vh), 96px);
+.is-story .evo-mosaic-sticky .evo-section-display {
+  width: max-content;
+  margin: 16px 0 calc(0.2em + 26px);
+  /* Pinned size. It starts at the full heading size and shrinks into this. */
+  font-size: clamp(40px, 6vh, 64px);
+  transform-origin: left calc(100% + 0.2em);
 }
 
-/* Tiles zoom inside this box, so they never run under the heading or header. */
-.evo-mosaic-stage {
+.is-story .evo-mosaic-body {
   flex: 1;
   min-height: 0;
-  margin-bottom: 16px;
-  overflow: hidden;
-  container-type: size;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.evo-mosaic-grid {
-  --s: clamp(0, calc(var(--scrub, 0) / 0.6), 1);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 28px);
-  /* Never wider than what lets all three rows and captions fit the height. */
-  width: min(94cqw, 1580px, calc(213cqh - 345px));
-  flex-shrink: 0;
-  align-items: start;
-  /* Zoom from the top edge so the first row is never cut off. */
-  transform-origin: center top;
-  transform: scale(calc(1.4 - var(--s) * 0.4));
-  will-change: transform;
-}
-
-.evo-mosaic-tile {
   display: flex;
   flex-direction: column;
+  padding-bottom: 24px;
+}
+
+.is-story .evo-mosaic-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  container-type: size;
+}
+
+.is-story .evo-mosaic-grid {
+  --columns: 4;
+  --gap: clamp(14px, 1.8vw, 28px);
+  /* Height left for each screenshot after captions (46px) and row gaps. */
+  --shot: calc((100cqh - 2 * 14px - 3 * 46px) / 3);
+  /* Tiles span the full width. When height is short, screenshots get a
+     little wider than 16:10 (never past 2:1) instead of getting tiny. */
+  --tile: min(calc((100cqw - 3 * var(--gap)) / 4), calc(var(--shot) * 2));
+  grid-template-columns: repeat(var(--columns), var(--tile));
+  justify-content: space-between;
+  row-gap: 14px;
+  column-gap: var(--gap);
+  pointer-events: none;
+}
+
+.is-story .evo-mosaic-screen {
+  aspect-ratio: auto;
+  height: min(var(--shot), calc(var(--tile) / 1.6));
+}
+
+.is-story .evo-mosaic-caption {
+  height: 36px;
+}
+
+.is-story .evo-mosaic-tile {
+  opacity: 0;
+}
+
+/* The last slot is filled by the shrinking picture first. */
+.is-story .evo-mosaic-tile:last-child {
+  opacity: 1;
+}
+
+.is-story .evo-mosaic-tile:last-child .evo-mosaic-screen,
+.is-story .evo-mosaic-tile:last-child .evo-mosaic-caption {
+  opacity: 0;
+}
+
+.is-story.is-grid .evo-mosaic-grid {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.mz-story {
+  --picture: min(66cqw, 160cqh);
+  /* Picture and text are centred a little above the middle. */
+  --middle: max(46%, var(--picture) * 0.3125);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.mz-frame {
+  position: absolute;
+  left: 0;
+  top: calc(var(--middle) - var(--picture) * 0.3125);
+  width: var(--picture);
+  height: calc(var(--picture) * 0.625);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.mz-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mz-layer.is-prev {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Fades in over the previous picture, so there is never a blank frame. */
+.mz-layer.is-active {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
+  transition: opacity 0.3s var(--ease-1);
+}
+
+.mz-layer > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.mz-layer .evo-mosaic-phones {
+  gap: 3%;
+  padding: 3% 4%;
+}
+
+.mz-column {
+  --block: clamp(200px, 36cqh, 270px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: calc(var(--picture) + clamp(24px, 4vw, 64px));
+  overflow: hidden;
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+
+.mz-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--middle) - var(--block) / 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mz-block {
+  height: var(--block);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
   gap: 10px;
-  min-width: 0;
-  text-decoration: none;
-  color: var(--fg-primary);
+  pointer-events: none;
+}
+
+.mz-block.is-active {
+  pointer-events: auto;
+}
+
+.is-finale .mz-block,
+.is-finale .mz-layer {
+  pointer-events: none;
+}
+
+.mz-title {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.mz-desc {
+  margin: 0;
+  max-width: 420px;
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.55;
+  color: var(--fg-secondary);
+}
+
+.mz-link,
+.mz-kind {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mz-link {
+  color: var(--color-blue-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.dark .mz-link {
+  color: var(--color-blue-300);
 }
 
 .evo-mosaic-screen {
@@ -1316,24 +1500,6 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
-.evo-mosaic-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  text-align: center;
-  background: linear-gradient(145deg, var(--bg-elevated), var(--bg-secondary));
-}
-
-.evo-mosaic-placeholder-domain {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--fg-secondary);
-  word-break: break-word;
-}
-
 .evo-mosaic-caption {
   display: flex;
   flex-direction: column;
@@ -1353,9 +1519,7 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
   font-size: 12px;
   line-height: 1.3;
   color: var(--fg-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 /* ===========================
@@ -3092,42 +3256,25 @@ html.dark .tone-accent {
 @media (min-width: 768px) and (max-width: 1080px) and (orientation: portrait) {
   .evo-mosaic-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: min(94cqw, calc(120cqh - 250px));
+  }
+
+  .is-story .evo-mosaic-grid {
+    --columns: 3;
+    --shot: calc((100cqh - 3 * 14px - 4 * 46px) / 4);
+    --tile: min(calc((100cqw - 2 * var(--gap)) / 3), calc(var(--shot) * 2));
+  }
+
+  .mz-story {
+    --picture: min(60cqw, 160cqh);
+    --middle: max(34%, var(--picture) * 0.3125);
   }
 }
 
-/* Phones: a plain grid, no pinning or zoom. */
+/* Phones */
 @media (max-width: 767px) {
-  .evo-mosaic-section {
-    height: auto;
-    padding-top: 48px;
-  }
-
-  .evo-mosaic-sticky {
-    position: static;
-    height: auto;
-    padding-top: 0;
-    display: block;
-  }
-
-  .evo-mosaic-sticky .evo-section-display {
-    margin: 0 0 24px;
-  }
-
-  .evo-mosaic-stage {
-    display: block;
-    margin: 0;
-    overflow: visible;
-    container-type: normal;
-    padding: 0 var(--evo-grid-outside-gutter);
-  }
-
   .evo-mosaic-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 12px;
-    width: 100%;
-    transform: none;
-    will-change: auto;
   }
 
   .evo-mosaic-tile {
@@ -3136,11 +3283,6 @@ html.dark .tone-accent {
 
   .evo-mosaic-tile-title {
     font-size: 14px;
-  }
-
-  .evo-mosaic-tile-meta {
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
 
   .evo-mosaic-phones {
@@ -3242,17 +3384,6 @@ html.dark .tone-accent {
 
   .tl-list {
     display: block;
-  }
-}
-
-/* No scroll effect to hold for, so no extra scroll length. */
-@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
-  .evo-mosaic-section {
-    height: auto;
-  }
-
-  .evo-mosaic-sticky {
-    position: relative;
   }
 }
 
