@@ -2,6 +2,7 @@ import { CSSProperties } from "react";
 import { profile } from "../data/profile";
 import HeroAbstract from "./HeroAbstract";
 import { ArrowDown } from "./Icons";
+import PixelDissolveEdge from "./PixelDissolveEdge";
 
 export default function Hero() {
   const lines = [
@@ -14,6 +15,7 @@ export default function Hero() {
     <section className="evo-hero evo-hero-fullscreen" id="top">
       <HeroAbstract />
       <div className="evo-hero-scrim" aria-hidden />
+      <PixelDissolveEdge edge="bottom" className="evo-hero-dissolve-mask" />
 
       <div className="evo-container evo-hero-foreground">
         <h1 className="evo-hero-title">
@@ -47,8 +49,7 @@ export default function Hero() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="evo-link-underline"
-              style={{ padding: "2px 0", fontWeight: 600 }}
+              className="evo-hero-github"
             >
               github.com/arukh281
             </a>

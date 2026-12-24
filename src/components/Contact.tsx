@@ -1,5 +1,6 @@
 import { profile } from "../data/profile";
-import { ArrowDown } from "./Icons";
+import { ArrowDown, ArrowForward } from "./Icons";
+import PixelDissolveEdge from "./PixelDissolveEdge";
 import Reveal from "./Reveal";
 
 // 5x8 / 4x8 lowercase pixel-grid glyphs matching Cofounder's translucent square-block wordmark
@@ -84,26 +85,6 @@ function buildWordmarkCells(text: string): { x: number; y: number }[] {
 
 const WORDMARK_CELLS = buildWordmarkCells("aradhya");
 
-// High-DPI stepped pixel cutout dissolving page background cleanly into 16-bit landscape
-const DISSOLVE_COLS = 76;
-const DISSOLVE_ROWS = 5;
-function buildDissolveMasks(): { x: number; y: number }[] {
-  const masks: { x: number; y: number }[] = [];
-  for (let y = 0; y < DISSOLVE_ROWS; y++) {
-    for (let x = 0; x < DISSOLVE_COLS; x++) {
-      const hash = ((x * 73 + y * 139 + x * y * 17) % 100) / 100;
-      const keepPaperProb =
-        y === 0 ? 0.84 : y === 1 ? 0.62 : y === 2 ? 0.36 : y === 3 ? 0.14 : 0.04;
-      if (hash < keepPaperProb) {
-        masks.push({ x, y });
-      }
-    }
-  }
-  return masks;
-}
-
-const DISSOLVE_MASKS = buildDissolveMasks();
-
 export default function Contact() {
   const { links } = profile;
 
@@ -123,7 +104,7 @@ export default function Contact() {
               className="evo-footer-btn evo-footer-btn-primary"
               href={`mailto:${links.email}`}
             >
-              Get in touch
+              Hire me
             </a>
             {profile.cvs.map((cv) => (
               <a
@@ -137,6 +118,15 @@ export default function Contact() {
                 <ArrowDown />
               </a>
             ))}
+            <a
+              className="evo-footer-btn evo-footer-btn-glass"
+              href="https://www.fiverr.com/aruu_kh"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Fiverr</span>
+              <ArrowForward />
+            </a>
           </div>
         </Reveal>
       </div>
@@ -151,24 +141,7 @@ export default function Contact() {
           aria-hidden
         />
 
-        <svg
-          className="evo-footer-dissolve-mask"
-          viewBox={`0 0 ${DISSOLVE_COLS} ${DISSOLVE_ROWS}`}
-          preserveAspectRatio="none"
-          shapeRendering="crispEdges"
-          aria-hidden
-        >
-          {DISSOLVE_MASKS.map((b) => (
-            <rect
-              key={`${b.x}-${b.y}`}
-              x={b.x}
-              y={b.y}
-              width="1.02"
-              height="1.02"
-              className="evo-footer-dissolve-cell"
-            />
-          ))}
-        </svg>
+        <PixelDissolveEdge edge="top" className="evo-footer-dissolve-mask" />
 
         <svg
           className="evo-footer-pixel-wordmark"

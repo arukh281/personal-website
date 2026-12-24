@@ -26,6 +26,17 @@ const NODES: HNode[] = [
     labelPos: "bottom",
   },
   {
+    id: "iitr",
+    branch: "feat/iit-roorkee",
+    title: "IIT Roorkee",
+    sub: "Jun – Jul '25",
+    detail: "Research Intern · Unsupervised PolSAR terrain clustering (Jun – Jul 2025)",
+    status: "merged",
+    x: 425,
+    y: 116,
+    labelPos: "top",
+  },
+  {
     id: "patent",
     branch: "feat/patent",
     title: "Patent · 202511066102 A",
@@ -35,17 +46,6 @@ const NODES: HNode[] = [
     status: "merged",
     x: 268,
     y: 64,
-    labelPos: "top",
-  },
-  {
-    id: "iitr",
-    branch: "feat/iit-roorkee",
-    title: "IIT Roorkee",
-    sub: "Jun – Jul '25",
-    detail: "Research Intern · Unsupervised PolSAR terrain clustering (Jun – Jul 2025)",
-    status: "merged",
-    x: 425,
-    y: 116,
     labelPos: "top",
   },
   {
@@ -108,7 +108,7 @@ const NODES: HNode[] = [
     branch: "feat/ortrovert",
     title: "Ortrovert",
     sub: "Ongoing",
-    detail: "Co-founder & CTO · ortrovert.com (Ongoing)",
+    detail: "Co-founder · ortrovert.com (Ongoing)",
     status: "active",
     x: 955,
     y: 108,
@@ -293,6 +293,18 @@ export default function Experience() {
             })}
           </div>
         </div>
+
+        <ol className="tl-list">
+          {NODES.map((node) => (
+            <li
+              key={node.id}
+              className={`tl-item${node.status === "active" ? " is-live" : ""}`}
+            >
+              <span className="tl-title">{node.title}</span>
+              <span className="tl-sub">{node.sub}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
