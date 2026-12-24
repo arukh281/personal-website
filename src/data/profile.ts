@@ -132,7 +132,7 @@ export const profile = {
       highlight: "drone",
       tag: "SSS Defence",
       summary:
-        "A deep learning drone detector for a multi-microphone array, trained only on synthetic data I generated, that caught 89.4% of drone segments in 40 real field flights.",
+        "A deep learning drone detector for a multi-microphone array, trained on synthetic drones mixed into real recordings, that caught 89.4% of drone segments in 40 real field flights.",
       detail:
         "The synthetic data includes per-microphone gain error, timing jitter and dead channels. I diagnosed the model with branch knock-out ablations and hardened it with synthetic machinery hard negatives. CUDA signal-processing front end (whitening, cross-spectra, GCC-PHAT, beamforming), ported to NVIDIA Jetson Orin.",
       stats: [
