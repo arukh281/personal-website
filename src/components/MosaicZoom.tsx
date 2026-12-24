@@ -27,7 +27,7 @@ const TILES: MosaicTile[] = [
   { id: "m9", title: "Outora", meta: "App Design", phones: ["/screens/outora-home.png", "/screens/outora-merchant.png"], desc: "App design for a going-out booking marketplace in Sonipat: brand, Figma kit, customer screens and a merchant screen. Design only, no code." },
   { id: "m10", title: "Mittal Advisory", meta: "mittaladvisory.in", href: "https://mittaladvisory.in/", screen: "/screens/mittal.jpg", desc: "A calm, plain-worded site for a West Delhi tax and PAN practice, with line illustrations and one-tap call and WhatsApp buttons." },
   { id: "m14", title: "Arden Kaul", meta: "arden-kaul-demo.vercel.app", href: "https://arden-kaul-demo.vercel.app", screen: "/screens/arden.jpg", desc: "A concept site for a fictional law firm, with practice areas, offices and articles in black and white. It is a demo, not a real firm." },
-  { id: "m15", title: "Bairagi Films", meta: "bairagifilms.com", href: "https://bairagifilms.com", screen: "/screens/bairagi.png", desc: "A cinema-style site for a Dehradun production house where I run the tech side, with work, writing and tech pages." },
+  { id: "m15", title: "Bairagi Films", meta: "bairagifilms.com", href: "https://bairagifilms.com", screen: "/screens/bairagi-home.jpg", focus: "center 85%", desc: "A cinema-style site for a Dehradun production house where I run the tech side, with work, writing and tech pages." },
 ];
 
 // Scroll lengths as a share of the pinned height. The section height in
