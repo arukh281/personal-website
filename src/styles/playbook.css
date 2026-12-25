@@ -1227,6 +1227,12 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
   padding-top: clamp(96px, 8vw, 112px);
 }
 
+/* The full grid already leaves room below it. */
+.evo-mosaic-section.is-story + .evo-section {
+  padding-top: clamp(24px, 3vw, 40px);
+  scroll-margin-top: 64px;
+}
+
 .evo-mosaic-sticky .evo-section-display {
   margin: 0 0 calc(0.2em + 26px);
 }
@@ -1247,10 +1253,10 @@ body.is-loaded .evo-hero-line-mask .evo-hero-animate {
   color: var(--fg-primary);
 }
 
-/* 100 + 14 * 36 (projects) + 70 (finale) + 80 (hold). See MosaicZoom.tsx. */
+/* 100 + 14 * 36 (projects) + 70 (finale) + 10 (hold). See MosaicZoom.tsx. */
 .evo-mosaic-section.is-story {
-  height: 754vh;
-  height: 754svh;
+  height: 684vh;
+  height: 684svh;
   padding-top: 0;
 }
 
