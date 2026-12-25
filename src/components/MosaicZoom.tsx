@@ -31,7 +31,7 @@ const TILES: MosaicTile[] = [
 ];
 
 // Scroll lengths as a share of the pinned height. The section height in
-// playbook.css is 100 + 14 * 36 + 70 + 80 = 754svh: keep the two in step.
+// playbook.css is 100 + 14 * 36 + 70 + 10 = 684svh: keep the two in step.
 const STEP = 0.36;
 const FINALE = 0.7;
 
